@@ -1,0 +1,15 @@
+name: Booking reminders
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send booking reminders
+        run: |
+          curl -sf -X GET "https://masteringkriah.com/api/cron/booking-reminders" \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
