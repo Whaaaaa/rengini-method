@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth-options";
 import Link from "next/link";
@@ -6,6 +7,9 @@ import PublicHeader from "../_components/PublicHeader";
 import VideoTestimonials from "../_components/VideoTestimonials";
 import FeaturedTestimonials from "../_components/FeaturedTestimonials";
 import { ALL_TESTIMONIALS, VIDEO_TESTIMONIALS } from "../_components/testimonialsData";
+
+// Unlisted page: keep it out of search results.
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 const programColors: Record<string, string> = {
   "Full Program":     "var(--brand-navy)",
